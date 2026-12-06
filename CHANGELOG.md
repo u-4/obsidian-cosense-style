@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.5] - 2026-12-06
+
+### Changed
+
+- Removed redundant `:has(.embedded-backlinks)` from `.markdown-preview-sizer > .mod-footer .embedded-backlinks` (the rule already targets `.embedded-backlinks` descendants inside `.mod-footer`).
+
 ## [0.4.4] - 2026-11-04
 
 ### Fixed

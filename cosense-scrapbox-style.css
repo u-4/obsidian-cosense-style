@@ -468,7 +468,7 @@ body,
   versioned outer classes; the plugin owns its toolbar and card grid.
 */
 .workspace-split.mod-root .is-document-related-region,
-.workspace-split.mod-root .markdown-preview-sizer > .mod-footer:has(.embedded-backlinks) .embedded-backlinks,
+.workspace-split.mod-root .markdown-preview-sizer > .mod-footer .embedded-backlinks,
 .workspace-split.mod-root .markdown-source-view.mod-cm6 .cm-sizer > .embedded-backlinks {
   --text-normal: var(--cosense-side-text);
   --text-muted: #e2edf9;
