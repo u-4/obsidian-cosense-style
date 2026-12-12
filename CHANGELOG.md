@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.7] - 2026-12-13
+
+### Fixed
+
+- Align numbered steps immediately below a heading in Reading view, preserving paragraph spacing before an ordered list. Found on iPhone with Obsidian 1.15.1. Added a separate comparison of consecutive numbered steps on six simulated screen widths in both light and dark modes.
+
 ## [0.4.6] - 2026-12-13
 
 ### Changed
