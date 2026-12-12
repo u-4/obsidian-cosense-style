@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.6] - 2026-12-13
+
+### Changed
+
+- Reduce vertical shifts between Live Preview and Reading view for paragraphs, introductory lists, headings, quotes, callouts, tables and fenced code. Only adjust top-level blocks in a note's reading view. Leave editor measurements, cursors, Markdown markers and related-note panels alone.
+- Match list and task offsets more closely and shorten nested indents on narrow screens. Preserve the position of the top-level fold arrow and keep code padding relative to line height, including with percentage-based code sizes.
+- Checked against the view structure and styles of Obsidian 1.15.1 on macOS. Compared twelve synthetic notes at six simulated desktop, tablet and phone widths from 320 to 960 CSS pixels in light and dark modes. The rendered view does not retain exact blank-line counts or the original mix of tabs and spaces.
+
 ## [0.4.5] - 2026-12-06
 
 ### Changed

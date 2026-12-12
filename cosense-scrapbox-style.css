@@ -1289,6 +1289,93 @@ body .popover.hover-popover :is(.view-header-title, .view-header-title-container
   padding: 0.65em 1em;
 }
 
+/* Match the editor's normal line height and its blank line between paragraphs.
+   The direct children keep these rules off embeds, backlink panels and plugin UIs. */
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > :is(.el-p, .el-ul, .el-ol, .el-blockquote, .el-pre) {
+  line-height: var(--line-height-normal);
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > :is(.el-p, .el-ol, .el-ul) > :is(p, ol, ul) {
+  margin-block: 1lh;
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-ul > ul > li:not(.task-list-item) {
+  margin-inline-start: 1.5em;
+}
+
+/* Keep the arrow inside the card without extending its hit area into the text. */
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-ul > ul > li:not(.task-list-item) > .list-collapse-indicator {
+  margin-inline-start: -2.25em;
+  padding-inline-end: 1.6em;
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-ul > ul > li.task-list-item {
+  margin-inline-start: calc(3ch + 0.25em);
+}
+
+/* Rendered headings and lists lose their original blank-line counts.
+   Prefer the compact form for introductions immediately followed by bullets. */
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6):has(+ .el-ul) > :last-child {
+  margin-block-end: 0;
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > :is(.el-p, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) + .el-ul > ul {
+  margin-block-start: 0;
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-ul > ul {
+  margin-block-end: var(--p-spacing);
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-ul + div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: var(--p-spacing);
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .mod-header + div > :is(h1, h2, h3, h4, h5, h6) {
+  padding-block-start: var(--p-spacing);
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) + .el-p > p {
+  margin-block-start: var(--p-spacing);
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-blockquote > blockquote {
+  margin-block: 1lh;
+  padding: 0 0.625em;
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-pre > pre {
+  margin-block: calc(1em * var(--line-height-normal));
+  /* A percentage code size here must resolve against text, never the width of the note. */
+  font-size: inherit;
+  line-height: calc(var(--code-size, 0.875em) * var(--line-height-normal));
+  padding: calc(1lh - 1px) calc(1em - 1px);
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-pre > pre > code {
+  padding: 0;
+  background: none;
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-div > .callout > .callout-content {
+  line-height: var(--line-height-normal);
+}
+
+.markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-table > table {
+  margin-block: calc(1em * var(--line-height-normal));
+  margin-inline-start: var(--size-4-2);
+}
+
+/* Rendered lists lose the original indentation. Keep narrow lines readable,
+   and compute the hover path from the same local list indent as the bullets. */
+@media (max-width: 600px) {
+  .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > .el-ul {
+    --list-indent: min(1em, calc(var(--indent-unit, 0.5625em) * var(--indent-size, 4)));
+    --cosense-thread-reading-x: calc(-1 * var(--list-indent) - 0.8em - var(--cosense-thread-width) / 2);
+    --cosense-thread-reading-reach: calc(var(--list-indent) - var(--cosense-bullet-radius) + var(--cosense-thread-width) / 2);
+  }
+}
+
 .markdown-rendered :is(table, th, td) {
   border-color: color-mix(in srgb, var(--cosense-text), transparent 78%);
 }
