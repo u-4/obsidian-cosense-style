@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.8] - 2026-12-13
+
+### Fixed
+
+- Reduce the gap before numbered steps when the preceding paragraph has a single strong element. Plain paragraphs retain the default gap. Reading view loses blank-line counts and CSS cannot distinguish adjacent plain text from a bold label. Tested a separate bold-label example, ordinary prose and actual headings with the Obsidian 1.15.1 structure on macOS at six widths in light and dark modes.
+
 ## [0.4.7] - 2026-12-13
 
 ### Fixed
