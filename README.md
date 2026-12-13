@@ -45,7 +45,7 @@ Cosense（旧Scrapbox）の表示に着想を得た、Obsidian用の非公式CSS
 
 このスニペットは、以下の環境で調整・確認しています。
 
-- Obsidian 1.14.4
+- Obsidian 1.14.4と1.15.1。0.4.8の余白はmacOS版1.15.1で、画面幅と配色を変えて確認しました。
 - macOS
 - iOS / iPadOS
 - Obsidian標準のライトテーマ／ダークテーマ
